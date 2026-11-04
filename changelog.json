@@ -1,0 +1,23 @@
+[
+    {
+        "version": "2.0.1",
+        "changes": [
+            "Fork independiente de XC_VM 2.0.1 rebrandeado a UyPanel (interfaz, documentos, instalador y logos)",
+            "Instalador con soporte para Debian 12/13 (el original solo soportaba Ubuntu)",
+            "Telemetría al proyecto original desactivada",
+            "Repositorios y releases propios (UyPanel, UyPanel_Update, UyPanel_Binaries, UyPanel_FFMPEG)"
+        ]
+    },
+    {
+        "version": "2.0.2",
+        "changes": [
+            "Binarios propios en el payload: PHP 8.3.36 (parcheado contra PHP2Shell CVE-2026-109618/109619) + nginx/nginx_rtmp 1.29.6 con prefix /home/uypanel — instalación fresca funcional de fábrica en Debian 12/13",
+            "Instalador: genera password real de Redis (64 caracteres) y lo sincroniza en redis.conf y settings.redis_password",
+            "verifyPostTable: normalizados los defaults entrecomillados de MariaDB >= 10.2 (bug del selector de idioma del perfil)",
+            "Ciclo de vida de demonios: títulos de proceso en minúscula + killStaleProcesses por token (evita la acumulación de CacheHandler agotando max_connections)",
+            "BouquetService::getAll tolera columnas NULL de bouquets nuevos (panel en blanco al crear un bouquet vacío)",
+            "CI: el workflow de release hace fetch de LFS (los assets salían con punteros rotos)",
+            "php.ini del payload: session.upload_progress.enabled = Off (hardening PHP2Shell)"
+        ]
+    }
+]
