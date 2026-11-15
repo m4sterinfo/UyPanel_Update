@@ -1,62 +1,72 @@
 [
-    {
-        "version": "2.0.1",
-        "changes": [
-            "Fork independiente de XC_VM 2.0.1 rebrandeado a UyPanel (interfaz, documentos, instalador y logos)",
-            "Instalador con soporte para Debian 12/13 (el original solo soportaba Ubuntu)",
-            "Telemetría al proyecto original desactivada",
-            "Repositorios y releases propios (UyPanel, UyPanel_Update, UyPanel_Binaries, UyPanel_FFMPEG)"
-        ]
-    },
-    {
-        "version": "2.0.2",
-        "changes": [
-            "Binarios propios en el payload: PHP 8.3.36 (parcheado contra PHP2Shell CVE-2026-109618/109619) + nginx/nginx_rtmp 1.29.6 con prefix /home/uypanel — instalación fresca funcional de fábrica en Debian 12/13",
-            "Instalador: genera password real de Redis (64 caracteres) y lo sincroniza en redis.conf y settings.redis_password",
-            "verifyPostTable: normalizados los defaults entrecomillados de MariaDB >= 10.2 (bug del selector de idioma del perfil)",
-            "Ciclo de vida de demonios: títulos de proceso en minúscula + killStaleProcesses por token (evita la acumulación de CacheHandler agotando max_connections)",
-            "BouquetService::getAll tolera columnas NULL de bouquets nuevos (panel en blanco al crear un bouquet vacío)",
-            "CI: el workflow de release hace fetch de LFS (los assets salían con punteros rotos)",
-            "php.ini del payload: session.upload_progress.enabled = Off (hardening PHP2Shell)"
-        ]
-    },
-    {
-        "version": "2.0.3",
-        "changes": [
-            "Instalador: añadidas libcurl3-gnutls + libsodium23 (faltaban en servers nuevos → php-fpm moría al arrancar → 502 Bad Gateway)",
-            "Instalador: nombres de paquetes t64 solo en Debian 13/Ubuntu 24.x (antes forzaba libcurl4t64/libssh2-1t64 inexistentes en Debian 12)",
-            "BalancerCommand: libsodium23 + libcurl3t64-gnutls en las 3 ramas de distro",
-            "Docs: Debian 13 recomendado, Ubuntu 22.04 y anteriores deprecados (política de SO)"
-        ]
-    },
-    {
-        "version": "2.0.4",
-        "changes": [
-            "Anti-servers-fantasma: las instalaciones fallidas (SSH bloqueado, extract/MD5 fallido) se auto-eliminan del panel en vez de quedar como 'Down since: Always'",
-            "Reaper (cron:servers): elimina filas status=4 y status=3 sin proceso de instalación vivo ni log reciente",
-            "Payload de proxy (type 1) reconstruido con el stack actual: PHP 8.3.36 + nginx 1.29.6 con prefix uypanel (el anterior era upstream roto: PHP 8.1.33 EOL, user xc_vm inexistente)",
-            "BalancerCommand: chequeo de extracción ahora REMOTO, deps por distro (libfreetype6, libmaxminddb0) y bootstrap del proxy como root"
-        ]
-    },
-    {
-        "version": "2.0.5",
-        "changes": [
-            "Anti-fantasma completado: tras instalar un LB/proxy se espera hasta 240s el primer reporte; si nunca reporta, el server se auto-elimina",
-            "Reaper con hard-kill: instalaciones colgadas >1h (SSH trabado) se terminan y eliminan",
-            "Log de instalación .install garantizado desde la creación de la fila (touch antes del launch)",
-            "Import M3U (review.php) revivido: el data-prep estaba dentro del guard $__viewMode — código muerto en ambas rutas",
-            "theft_detection: claves de datos corregidas (página rota en Front Controller); servers.php auto-provisión de lista completa"
-        ]
-    },
-    {
-        "version": "2.0.6",
-        "changes": [
-            "Líneas creadas por resellers reproducen al instante (faltaba la señal update_line en ResellerAPI::processLine — ventana muerta de hasta 5 min con caché activada)",
-            "APIs REST de admin y reseller accesibles por su URL raíz (el guard de login interceptaba el dispatch antes de llegar al API)",
-            "Admin API create_line endurecido: bouquets_selected acepta array/JSON/comas (antes fatal en silencio) y access_output por defecto = todos los outputs",
-            "Nueva sección API Docs dentro del panel (admin y reseller): autenticación, referencia de acciones y recetas curl con botón copiar",
-            "MAG y Enigma2 desactivados y eliminados en todo el panel (los portales Stalker son vector de fuerza bruta; páginas, rutas, acciones de API y menús removidos)",
-            "Fix: guardar el perfil de reseller ya no muestra 'An error occured' tras cambiar el tema (TypeError en setLanguage con lang inexistente; lang ahora se conserva)"
-        ]
-    }
+  {
+    "version": "2.0.7",
+    "changes": [
+      "Valkey 9.1.3 reemplaza KeyDB 6.3.4 (abandonado desde 2023, CVE-2025-49844 RCE sin parche) — migración automática al reiniciar tras el update",
+      "nginx + nginx_rtmp actualizados a 1.30.6 stable (5 CVEs de octubre 2026, incl. CVE-2026-15176 buffer overflow en alias+rewrite)",
+      "Nueva pestaña Info de Settings: banner de alerta y badges cuando hay software desactualizado o EOL, con versión disponible, notas y hint de actualización",
+      "Manifest de últimas versiones remoto (UyPanel_Update/versions.json) con caché 24h y fallback incluido en el payload",
+      "check_versions.sh del build system ahora elige la rama stable de nginx (antes tomaba mainline)"
+    ]
+  },
+  {
+    "version": "2.0.6",
+    "changes": [
+      "Líneas creadas por resellers reproducen al instante (faltaba la señal update_line en ResellerAPI::processLine — ventana muerta de hasta 5 min con caché activada)",
+      "APIs REST de admin y reseller accesibles por su URL raíz (el guard de login interceptaba el dispatch antes de llegar al API)",
+      "Admin API create_line endurecido: bouquets_selected acepta array/JSON/comas (antes fatal en silencio) y access_output por defecto = todos los outputs",
+      "Nueva sección API Docs dentro del panel (admin y reseller): autenticación, referencia de acciones y recetas curl con botón copiar",
+      "MAG y Enigma2 desactivados y eliminados en todo el panel (los portales Stalker son vector de fuerza bruta; páginas, rutas, acciones de API y menús removidos)",
+      "Fix: guardar el perfil de reseller ya no muestra 'An error occured' tras cambiar el tema (TypeError en setLanguage con lang inexistente; lang ahora se conserva)"
+    ]
+  },
+  {
+    "version": "2.0.5",
+    "changes": [
+      "Anti-fantasma completado: tras instalar un LB/proxy se espera hasta 240s el primer reporte; si nunca reporta, el server se auto-elimina",
+      "Reaper con hard-kill: instalaciones colgadas >1h (SSH trabado) se terminan y eliminan",
+      "Log de instalación .install garantizado desde la creación de la fila (touch antes del launch)",
+      "Import M3U (review.php) revivido: el data-prep estaba dentro del guard $__viewMode — código muerto en ambas rutas",
+      "theft_detection: claves de datos corregidas (página rota en Front Controller); servers.php auto-provisión de lista completa"
+    ]
+  },
+  {
+    "version": "2.0.4",
+    "changes": [
+      "Anti-servers-fantasma: las instalaciones fallidas (SSH bloqueado, extract/MD5 fallido) se auto-eliminan del panel en vez de quedar como 'Down since: Always'",
+      "Reaper (cron:servers): elimina filas status=4 y status=3 sin proceso de instalación vivo ni log reciente",
+      "Payload de proxy (type 1) reconstruido con el stack actual: PHP 8.3.36 + nginx 1.29.6 con prefix uypanel (el anterior era upstream roto: PHP 8.1.33 EOL, user xc_vm inexistente)",
+      "BalancerCommand: chequeo de extracción ahora REMOTO, deps por distro (libfreetype6, libmaxminddb0) y bootstrap del proxy como root"
+    ]
+  },
+  {
+    "version": "2.0.3",
+    "changes": [
+      "Instalador: añadidas libcurl3-gnutls + libsodium23 (faltaban en servers nuevos → php-fpm moría al arrancar → 502 Bad Gateway)",
+      "Instalador: nombres de paquetes t64 solo en Debian 13/Ubuntu 24.x (antes forzaba libcurl4t64/libssh2-1t64 inexistentes en Debian 12)",
+      "BalancerCommand: libsodium23 + libcurl3t64-gnutls en las 3 ramas de distro",
+      "Docs: Debian 13 recomendado, Ubuntu 22.04 y anteriores deprecados (política de SO)"
+    ]
+  },
+  {
+    "version": "2.0.2",
+    "changes": [
+      "Binarios propios en el payload: PHP 8.3.36 (parcheado contra PHP2Shell CVE-2026-109618/109619) + nginx/nginx_rtmp 1.29.6 con prefix /home/uypanel — instalación fresca funcional de fábrica en Debian 12/13",
+      "Instalador: genera password real de Redis (64 caracteres) y lo sincroniza en redis.conf y settings.redis_password",
+      "verifyPostTable: normalizados los defaults entrecomillados de MariaDB >= 10.2 (bug del selector de idioma del perfil)",
+      "Ciclo de vida de demonios: títulos de proceso en minúscula + killStaleProcesses por token (evita la acumulación de CacheHandler agotando max_connections)",
+      "BouquetService::getAll tolera columnas NULL de bouquets nuevos (panel en blanco al crear un bouquet vacío)",
+      "CI: el workflow de release hace fetch de LFS (los assets salían con punteros rotos)",
+      "php.ini del payload: session.upload_progress.enabled = Off (hardening PHP2Shell)"
+    ]
+  },
+  {
+    "version": "2.0.1",
+    "changes": [
+      "Fork independiente de XC_VM 2.0.1 rebrandeado a UyPanel (interfaz, documentos, instalador y logos)",
+      "Instalador con soporte para Debian 12/13 (el original solo soportaba Ubuntu)",
+      "Telemetría al proyecto original desactivada",
+      "Repositorios y releases propios (UyPanel, UyPanel_Update, UyPanel_Binaries, UyPanel_FFMPEG)"
+    ]
+  }
 ]
