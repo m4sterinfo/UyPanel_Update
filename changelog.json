@@ -1,5 +1,13 @@
 [
   {
+    "version": "2.0.9",
+    "changes": [
+      "Contrato nginx↔PHP renombrado XC_* → UY_* (UY_SCOPE/UY_CODE/UY_API): las confs nginx emiten UY_* y el PHP los lee con fallback a XC_* — compatible con confs viejas y nuevas, migración automática vía post-update (regenera codes/*.conf)",
+      "Binarios del payload reconstruidos sin rutas de build del proyecto original (29 ficheros: php/php-fpm/phpdbg + extensiones + nginx/nginx_rtmp + ffmpeg 8.0.3 + network) — los paneles se actualizan de binarios con este mismo delta",
+      "Fix: referencias XC_Autoloader residuales en la documentación de desarrollo"
+    ]
+  },
+  {
     "version": "2.0.8",
     "changes": [
       "Política de SO en el instalador: solo Debian 13 y Ubuntu 24.04 LTS — Ubuntu 20.04/22.04 y Debian 12 (EOL/vulnerables, los binarios exigen GLIBC 2.38) se rechazan con mensaje claro",
