@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.0.8",
+    "changes": [
+      "Política de SO en el instalador: solo Debian 13 y Ubuntu 24.04 LTS — Ubuntu 20.04/22.04 y Debian 12 (EOL/vulnerables, los binarios exigen GLIBC 2.38) se rechazan con mensaje claro",
+      "BalancerCommand: la instalación remota de LB/Proxy detecta el SO del server y falla en versiones no soportadas en vez de desplegar binarios rotos",
+      "Eliminadas las ramas muertas pre-t64 del instalador y el hack de libssl3 para focal",
+      "bin/distros queda con debian_13 + ubuntu_24 (ambos con nginx 1.30.6 + PHP 8.3.36); los targets ubuntu_20/22 siguen buildables pero ya no se distribuyen"
+    ]
+  },
+  {
     "version": "2.0.7",
     "changes": [
       "Valkey 9.1.3 reemplaza KeyDB 6.3.4 (abandonado desde 2023, CVE-2025-49844 RCE sin parche) — migración automática al reiniciar tras el update",
