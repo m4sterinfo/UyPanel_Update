@@ -2,7 +2,7 @@
 """
 build_isp_db.py — сборка ASN/ISP базы из открытых источников (без MaxMind/ipinfo).
 
-Рабочий конвейер релиза XC_VM_Update: источник префиксов и ASN — уже скачанная в
+Рабочий конвейер релиза UyPanel_Update: источник префиксов и ASN — уже скачанная в
 CI `GeoLite2-ASN.mmdb`; обогащение — RIPE asn.txt (имена/страны), delegated-extended
 5 RIR (страна/дата), PeeringDB (имя/домен/тип), bulk-whois RIPE/APNIC/AFRINIC (домены).
 

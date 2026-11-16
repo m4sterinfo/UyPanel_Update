@@ -44,7 +44,7 @@
     "changes": [
       "Anti-servers-fantasma: las instalaciones fallidas (SSH bloqueado, extract/MD5 fallido) se auto-eliminan del panel en vez de quedar como 'Down since: Always'",
       "Reaper (cron:servers): elimina filas status=4 y status=3 sin proceso de instalación vivo ni log reciente",
-      "Payload de proxy (type 1) reconstruido con el stack actual: PHP 8.3.36 + nginx 1.29.6 con prefix uypanel (el anterior era upstream roto: PHP 8.1.33 EOL, user xc_vm inexistente)",
+      "Payload de proxy (type 1) reconstruido con el stack actual: PHP 8.3.36 + nginx 1.29.6 con prefix uypanel (el anterior era upstream roto: PHP 8.1.33 EOL, usuario del sistema inexistente)",
       "BalancerCommand: chequeo de extracción ahora REMOTO, deps por distro (libfreetype6, libmaxminddb0) y bootstrap del proxy como root"
     ]
   },
@@ -72,7 +72,7 @@
   {
     "version": "2.0.1",
     "changes": [
-      "Fork independiente de XC_VM 2.0.1 rebrandeado a UyPanel (interfaz, documentos, instalador y logos)",
+      "Fork independiente del proyecto original (v2.0.1) rebrandeado a UyPanel (interfaz, documentos, instalador y logos)",
       "Instalador con soporte para Debian 12/13 (el original solo soportaba Ubuntu)",
       "Telemetría al proyecto original desactivada",
       "Repositorios y releases propios (UyPanel, UyPanel_Update, UyPanel_Binaries, UyPanel_FFMPEG)"

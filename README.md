@@ -1,26 +1,24 @@
-# GeoLite Update Repository for XC_VM
+# UyPanel Update Repository
 
-This repository is used by the XC_VM project to manage and distribute updates for the MaxMind GeoLite2 databases.
+Support repository for [UyPanel](https://github.com/m4sterinfo/UyPanel): software
+version manifests, update changelog, GeoLite2 databases and ISP data used by the
+panel's auto-update features.
 
-## Purpose
+## Contents
 
-The repository contains scripts, archives, and documentation required to maintain and update the GeoLite2 database files (`.mmdb`) used by XC_VM.
-
-## Integration with XC_VM
-
-During the update process, XC_VM retrieves the required GeoLite2 files from this repository and installs them into the appropriate location where XC_VM services access geolocation data.
+- `versions.json` — manifest of latest reference software versions for the
+  Settings → Info outdated-software alerts (fetched by the panel, 24h cache).
+- `changelog.json` — release changelog shown in the panel's update notification.
+- `api_server.json` — API server configuration used by diagnostics.
+- GeoLite2 databases (`.mmdb`) and ISP/ASN data used for geolocation.
 
 ## Updating GeoLite2 Databases
 
 1. Download the latest GeoLite2 City and/or ASN database package from MaxMind. A valid MaxMind account and acceptance of their license agreement may be required.
 2. Upload the downloaded archive to this repository or run the provided update script (for example, `update_geolite.sh`) to automatically extract and replace the existing `.mmdb` files.
 3. Verify the updated databases in a local or staging environment before deploying them to production.
-4. Commit the updated files and create a pull request or merge the changes into the branch used by XC_VM.
+4. Commit the updated files and merge the changes into the `main` branch.
 
 ## Licensing
 
 GeoLite2 databases are provided by MaxMind and are subject to MaxMind's licensing terms. Ensure that any download, usage, or redistribution complies with the applicable license agreement.
-
-## Support
-
-For questions regarding integration, automation, or update procedures, please refer to the XC_VM documentation or contact the XC_VM maintainers.
