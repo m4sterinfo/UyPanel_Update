@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.10",
+    "changes": [
+      "Fix crítico de streaming tras reiniciar la máquina: el startup (root) recreaba tmp/cache como root:root y el usuario uypanel no podía crear streams/, lines/ ni series/ — el cache engine fallaba en silencio y todas las URLs VOD/live respondían 404 anti-probe (INVALID_STREAM_ID / CACHE_INCOMPLETE). Ahora el startup devuelve la propiedad de tmp/ a uypanel",
+      "Fix de build: hashes.md5 ya no acumula entradas obsoletas entre builds y make main registra el hash de UyPanel.zip (antes md5sum -c fallaba con hashes viejos)"
+    ]
+  },
+  {
     "version": "2.0.9",
     "changes": [
       "Contrato nginx↔PHP renombrado XC_* → UY_* (UY_SCOPE/UY_CODE/UY_API): las confs nginx emiten UY_* y el PHP los lee con fallback a XC_* — compatible con confs viejas y nuevas, migración automática vía post-update (regenera codes/*.conf)",
