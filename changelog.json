@@ -1,5 +1,11 @@
 [
   {
+    "version": "2.0.12",
+    "changes": [
+      "Fix de migración: los access codes del panel antiguo (incluido el código admin) no se importaban al usar el asistente SSH — el checklist por tipos de contenido no ofrecía el grupo 'Access Codes (Panel Login)' y el mapa de grupos no lo mapeaba, por lo que el panel abría con el código aleatorio de la instalación en vez de los códigos migrados"
+    ]
+  },
+  {
     "version": "2.0.11",
     "changes": [
       "Fix crítico de packages: los resellers veían el dropdown de packages VACÍO al agregar una línea aunque el admin hubiera creado y asignado los packages — el formulario permitía guardar packages con Trial y Standard (Official) ambos deshabilitados; esos packages otorgaban el permiso de crear líneas pero nunca aparecían en ninguna lista, sin aviso alguno. Ahora el guardado rechaza un package sin tipo habilitado con un mensaje claro, el listado de packages marca con badge rojo los packages sin tipo, y se recuerda editar los packages afectados activando Trial u Official",
