@@ -1,5 +1,15 @@
 [
   {
+    "version": "2.0.14",
+    "changes": [
+      "Mensaje personalizado al bloquear: al deshabilitar un usuario/reseller se puede escribir un motivo que se muestra en la página de login mientras la cuenta esté deshabilitada (paneles admin y reseller)",
+      "Mensajes directos: nueva acción 'Send Message' en la lista de resellers — el reseller recibe el mensaje en un modal automático al entrar a su panel",
+      "Advertencia automática por exceso de IPs: si una línea usa más de 5 IPs distintas en 24 h se añade una advertencia automática en sus notas (máx. 1 por línea cada 24 h)",
+      "Copiar datos de la línea con un clic: botón 'Copy Data' en las tablas de líneas (admin y reseller) con plantilla configurable en Ajustes (placeholders {USERNAME} {PASSWORD} {SERVER_URL} {M3U_URL} {EXPDATE}) — texto listo para enviar por WhatsApp",
+      "Reinicio automático de canales: nuevo ajuste 'Auto Restream Streams' (activado, 12 h) — los canales en vivo que superen ese tiempo de transmisión se reinician solos (por lotes) para prevenir buffering y desfase de audio en procesos ffmpeg de larga duración. Los Load Balancers lo reciben al aplicar esta actualización"
+    ]
+  },
+  {
     "version": "2.0.13",
     "changes": [
       "Fix crítico: el cron de actividad (cron:activity) resucitaba líneas borradas como líneas fantasma sin credenciales y con expiración ilimitada — si una línea se borraba mientras su actividad de reproducción seguía pendiente de importar (ventana de hasta 60 s), el INSERT ... ON DUPLICATE KEY UPDATE re-creaba la fila solo con id/last_ip/last_activity/last_activity_array. Ahora el cron hace UPDATE puro (no puede crear filas) y las actividades de líneas borradas se importan anonimizadas con user_id=0",
