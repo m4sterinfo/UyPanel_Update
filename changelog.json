@@ -1,5 +1,14 @@
 [
   {
+    "version": "2.0.16",
+    "changes": [
+      "CRÍTICO LB: el payload y delta de Load Balancer ahora incluyen las clases CLI que el crontab llama (CacheEngineCronJob, SeriesCronJob, BackupsCronJob, EpgCronJob, ProvidersCronJob, UpdateCronJob, CacheHandlerCommand, EPG) — sin ellas la caché de streaming del LB nunca se generaba (playback con buffering)",
+      "El delta LB incluye SIEMPRE esas clases (paso ENSURE), aunque no cambien entre tags — los LBs ya instalados las reciben al actualizarse",
+      "BalancerCommand instala la clave pública SSH del main en cada LB/proxy al registrarlos (debugueo por SSH sin password)",
+      "Ajustes de streaming verificados en producción: read_native_hls=0 (evita pausas del ffmpeg con fuentes HLS live) y read_buffer_size=2000000 (entrega .ts por encima del bitrate)"
+    ]
+  },
+  {
     "version": "2.0.14",
     "changes": [
       "Mensaje personalizado al bloquear: al deshabilitar un usuario/reseller se puede escribir un motivo que se muestra en la página de login mientras la cuenta esté deshabilitada (paneles admin y reseller)",
