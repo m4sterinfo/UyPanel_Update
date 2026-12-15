@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.13",
+    "changes": [
+      "Fix crítico: el cron de actividad (cron:activity) resucitaba líneas borradas como líneas fantasma sin credenciales y con expiración ilimitada — si una línea se borraba mientras su actividad de reproducción seguía pendiente de importar (ventana de hasta 60 s), el INSERT ... ON DUPLICATE KEY UPDATE re-creaba la fila solo con id/last_ip/last_activity/last_activity_array. Ahora el cron hace UPDATE puro (no puede crear filas) y las actividades de líneas borradas se importan anonimizadas con user_id=0",
+      "Las líneas fantasma eran inertes para streaming (la autenticación nunca acepta credenciales vacías/NULL) pero corrompían la tabla lines y resultaban alarmantes en el panel. Bug heredado del proyecto original — afecta a todas las versiones anteriores"
+    ]
+  },
+  {
     "version": "2.0.12",
     "changes": [
       "Fix de migración: los access codes del panel antiguo (incluido el código admin) no se importaban al usar el asistente SSH — el checklist por tipos de contenido no ofrecía el grupo 'Access Codes (Panel Login)' y el mapa de grupos no lo mapeaba, por lo que el panel abría con el código aleatorio de la instalación en vez de los códigos migrados"
