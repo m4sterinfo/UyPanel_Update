@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.18",
+    "changes": [
+      "Auto-bloqueo por exceso de IPs: cuando una línea normal (los restreamers/MAG/E2 quedan exentos) alcanza 5 o más IPs distintas en las últimas 24 horas, se deshabilita sola, se rota su contraseña, se cortan sus conexiones activas, se anota el motivo en las Notas de la línea y se envía un mensaje al reseller dueño con las credenciales nuevas",
+      "El umbral baja de 'más de 5' a '5 o más' IPs y la acción se repite como máximo una vez por línea cada 24 horas"
+    ]
+  },
+  {
     "version": "2.0.17",
     "changes": [
       "Send Message en la tabla de Users: el botón de mensaje directo a resellers ahora también está en la tabla (menú de acciones / botón de sobre, solo filas de resellers), además de la búsqueda rápida del topbar",
