@@ -1,5 +1,12 @@
 [
   {
+    "version": "2.0.20",
+    "changes": [
+      "Payload LB completo: el paquete del Load Balancer ahora incluye domain/User, domain/Auth y domain/Device — el player_api del LB los necesitaba y devolvía respuestas vacías desde siempre (los players usan el del main, por eso no se había notado)",
+      "Valkey estable: el comando status ya no re-añade las directivas server-threads/server-thread-affinity (exclusivas de KeyDB, incompatibles con Valkey) — cada ejecución de status rompía el arranque de Valkey en el siguiente reinicio del servicio"
+    ]
+  },
+  {
     "version": "2.0.19",
     "changes": [
       "Límites anti-colapso: si el servidor se satura (tormenta de reconexiones tras una caída de señal), el streaming rechaza las conexiones nuevas con error controlado en vez de morir por falta de RAM — los umbrales son configurables (overload_protection, overload_load_threshold, overload_mem_threshold)",
