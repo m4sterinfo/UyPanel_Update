@@ -1,11 +1,25 @@
 [
   {
+    "version": "2.0.17",
+    "changes": [
+      "Send Message en la tabla de Users: el botón de mensaje directo a resellers ahora también está en la tabla (menú de acciones / botón de sobre, solo filas de resellers), además de la búsqueda rápida del topbar",
+      "Fix sesión huérfana: si un usuario era borrado con sesión activa, todas las páginas del panel quedaban en blanco; ahora la sesión se cierra y redirige al login",
+      "Popup 'Line Created' blindado: si el modal de credenciales post-creación falla en el navegador del cliente, la página navega normal a la tabla en vez de quedar con el botón deshabilitado"
+    ]
+  },
+  {
     "version": "2.0.16",
     "changes": [
       "CRÍTICO LB: el payload y delta de Load Balancer ahora incluyen las clases CLI que el crontab llama (CacheEngineCronJob, SeriesCronJob, BackupsCronJob, EpgCronJob, ProvidersCronJob, UpdateCronJob, CacheHandlerCommand, EPG) — sin ellas la caché de streaming del LB nunca se generaba (playback con buffering)",
       "El delta LB incluye SIEMPRE esas clases (paso ENSURE), aunque no cambien entre tags — los LBs ya instalados las reciben al actualizarse",
       "BalancerCommand instala la clave pública SSH del main en cada LB/proxy al registrarlos (debugueo por SSH sin password)",
       "Ajustes de streaming verificados en producción: read_native_hls=0 (evita pausas del ffmpeg con fuentes HLS live) y read_buffer_size=2000000 (entrega .ts por encima del bitrate)"
+    ]
+  },
+  {
+    "version": "2.0.15",
+    "changes": [
+      "Fix de empaquetado: el delta 2.0.14 llevaba versiones previas de ResellerPostController y footer reseller que revertían los fixes del día (prompt de motivo de bloqueo en tablas, mensajes directos); 2.0.15 re-publica los 7 ficheros con los fixes dentro"
     ]
   },
   {
