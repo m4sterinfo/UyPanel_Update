@@ -1,5 +1,18 @@
 [
   {
+    "version": "2.0.19",
+    "changes": [
+      "Límites anti-colapso: si el servidor se satura (tormenta de reconexiones tras una caída de señal), el streaming rechaza las conexiones nuevas con error controlado en vez de morir por falta de RAM — los umbrales son configurables (overload_protection, overload_load_threshold, overload_mem_threshold)",
+      "Pool php-fpm dedicado al panel admin/reseller: el panel siempre responde aunque el streaming sature los pools de streaming",
+      "Techo de workers php-fpm: 400 por pool (antes 4000 sin techo real) y límite de file descriptors subido a 16384",
+      "MariaDB protegida: límite de duración de statements (300s), slow query log activado, conexiones muertas se limpian cada 1h (antes 6h) y el cron root mata automáticamente las SELECT atascadas de más de 120s (nunca mata conexiones completas)",
+      "Crons con runtime máximo por tipo de tarea (30 min por defecto, 6h para EPG/backups/update/cache_engine/providers): un cron atascado es reiniciado automáticamente por la siguiente ejecución",
+      "player_api con límite de memoria por request (1024M, antes ilimitado)",
+      "Valkey con maxmemory 2GB y política volatile-lru",
+      "Monitor del filesystem temporal: aviso en el log del panel si la caché/logs superan el 90% del espacio"
+    ]
+  },
+  {
     "version": "2.0.18",
     "changes": [
       "Auto-bloqueo por exceso de IPs: cuando una línea normal (los restreamers/MAG/E2 quedan exentos) alcanza 5 o más IPs distintas en las últimas 24 horas, se deshabilita sola, se rota su contraseña, se cortan sus conexiones activas, se anota el motivo en las Notas de la línea y se envía un mensaje al reseller dueño con las credenciales nuevas",
